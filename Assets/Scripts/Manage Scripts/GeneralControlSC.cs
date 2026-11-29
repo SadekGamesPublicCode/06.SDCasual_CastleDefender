@@ -9,7 +9,8 @@ public class GeneralControlSC : Singleton<GeneralControlSC>
     [SerializeField] SceneSC sceneCtr;
     [HideInInspector] DataSC data;
     [HideInInspector] SoundSC soundCtr;
-    [SerializeField] GameObject loosePnl, missionPassedPnl, settingPnl, ratingPnl;
+    [SerializeField] GameObject loosePnl, missionPassedPnl, settingPnl, ratingPnl, updateNotifyPnl;
+
 
     //System variables
     [HideInInspector] public string today;
@@ -32,7 +33,7 @@ public class GeneralControlSC : Singleton<GeneralControlSC>
     private int ratePanelTimeCount;
     #endregion
     public int gameMode;
-    private int interAdsCount, rewardAdsCount, targetInterAdsCount, targetRewardAdsCount;
+    private int interAdsCount, targetInterAdsCount;
 
     void Start()
     {
@@ -53,9 +54,7 @@ public class GeneralControlSC : Singleton<GeneralControlSC>
         marchDuration = 0;
 
         interAdsCount = 0;
-        rewardAdsCount = 0;
         targetInterAdsCount = 3;
-        targetRewardAdsCount = 2;
 
         OnGetStoryPlayerInfor();
         OnUnShowAll();
@@ -173,17 +172,8 @@ public class GeneralControlSC : Singleton<GeneralControlSC>
         gameMode = 2;
         if (isReplay == true)
         {
-            rewardAdsCount += 1;
-            if (rewardAdsCount >= targetRewardAdsCount)
-            {
-                adsMN.ShowAds(2);
-                OnChangeScene(1);
-                rewardAdsCount = 0;
-            }
-            else if (rewardAdsCount < targetRewardAdsCount)
-            {
-                OnChangeScene(1);
-            }
+            adsMN.ShowAds(2);
+            OnChangeScene(1);
         }
         else if (isReplay == false)
         {
@@ -195,17 +185,8 @@ public class GeneralControlSC : Singleton<GeneralControlSC>
         gameMode = 1;
         if (isReplay == true)
         {
-            rewardAdsCount += 1;
-            if (rewardAdsCount >= targetRewardAdsCount)
-            {
-                adsMN.ShowAds(2);
-                OnChangeScene(2);
-                rewardAdsCount = 0;
-            }
-            else if (rewardAdsCount < targetRewardAdsCount)
-            {
-                OnChangeScene(2);
-            }
+            adsMN.ShowAds(2);
+            OnChangeScene(2);
         }
         else if (isReplay == false)
         {
@@ -217,7 +198,7 @@ public class GeneralControlSC : Singleton<GeneralControlSC>
         //update score
         //updtae high level
         gameMode = 0;
-        interAdsCount += 1;
+        interAdsCount ++;
         //adsLoadChance = UnityEngine.Random.Range(0, 100);
         if (interAdsCount >= targetInterAdsCount)
         {
@@ -229,6 +210,17 @@ public class GeneralControlSC : Singleton<GeneralControlSC>
         {
             OnChangeScene(1);
         }
-
+    }
+     public void OnShowNotify()
+    {
+        updateNotifyPnl.gameObject.SetActive(true);
+    }
+    public void OnGoesToStore()
+    {
+        if (Application.platform == RuntimePlatform.Android)
+        {
+            Application.OpenURL("https://play.google.com/store/apps/details?id=com.SDSoft.AgeOfCkauz");
+        }
+        else if (Application.platform == RuntimePlatform.IPhonePlayer) { }
     }
 }

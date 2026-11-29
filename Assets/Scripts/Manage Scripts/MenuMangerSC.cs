@@ -7,9 +7,9 @@ public class MenuMangerSC : MonoBehaviour
 {
     [HideInInspector] GeneralControlSC genControl;
     [HideInInspector] DataSC dataPref;
-    [SerializeField] GameObject setingPnl, awardPnl, achievementPnl, shopPnl, creditPnl, promotionPnl;
+    [SerializeField] GameObject setingPnl, awardPnl, achievementPnl, shopPnl, creditPnl, promotionPnl, readmePnl, leaderboardPnl, playerInforPnl;
 
-    [SerializeField] Text pCoinTxt;
+    [SerializeField] Text pCoinTxt, pGemTxt;
     [SerializeField] Text levelText;
     public int gameMode;
     private int pCoin;
@@ -35,9 +35,8 @@ public class MenuMangerSC : MonoBehaviour
     #region Handle UI texs
     public void UpdateUI()
     {
-        pCoin = dataPref.pTotalScore;
-        print("pCoin = " + pCoin);
-        pCoinTxt.text = pCoin.ToString();
+        pCoinTxt.text = dataPref.pTotalScore.ToString();
+        pGemTxt.text = dataPref.pGems.ToString();
     }
     private void DisableAllPanels()
     {
@@ -47,6 +46,9 @@ public class MenuMangerSC : MonoBehaviour
         shopPnl.SetActive(false);
         creditPnl.SetActive(false);
         promotionPnl.SetActive(false);
+        readmePnl.SetActive(false);
+        leaderboardPnl.SetActive(false);
+        playerInforPnl.SetActive(false);
     }
     private void OnSetHomeLevel()
     {

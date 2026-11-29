@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class CreditSC : MonoBehaviour
 {
-      public void ToPrivaciPolicy() { Application.OpenURL("https://sadekgame.wordpress.com/2026/06/19/product-sdcasual-idle-shooter-sdsoft-product/"); }
+      public void ToPrivaciPolicy() { Application.OpenURL("https://sadekgame.wordpress.com/2026/03/18/privacy-castle-defender/"); }
   public void ToTermUse() { Application.OpenURL("https://sadekgame.wordpress.com/2026/08/02/termuse-castle-defender/"); }
   public void ToFB() { Application.OpenURL("https://www.facebook.com/sadeksoftVn"); }
   public void ToIG() { Application.OpenURL("https://www.instagram.com/sdsoftvn/"); }

@@ -123,28 +123,28 @@ public class PatrolEarningSC : MonoBehaviour
         switch (streakDaily)
         {
             case 0:
-                baseReward = 10;
+                rewardToGive = 10;
                 break;
             case 1:
-                baseReward = 20;
+                rewardToGive = 20;
                 break;
             case 2:
-                baseReward = 40;
+                rewardToGive = 40;
                 break;
             case 3:
-                baseReward = 80;
+                rewardToGive = 80;
                 break;
             case 4:
-                baseReward = 160;
+                rewardToGive = 160;
                 break;
             case 5:
-                baseReward = 320;
+                rewardToGive = 320;
                 break;
             case 6:
-                baseReward = 640;
+                rewardToGive = 640;
                 break;
             case 7:
-                baseReward = 1280;
+                rewardToGive = 1280;
                 OnResetStreak();
                 break;
         }

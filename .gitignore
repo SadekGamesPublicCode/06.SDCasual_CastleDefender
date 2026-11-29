@@ -57,3 +57,5 @@
 /UnityEditor.TestRunner.csproj
 /UnityEditor.UI.csproj
 /UnityEngine.TestRunner.csproj
+/Build
+/.utmp
