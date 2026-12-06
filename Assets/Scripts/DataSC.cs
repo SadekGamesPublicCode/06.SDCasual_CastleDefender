@@ -132,20 +132,27 @@ public class DataSC : MonoBehaviour
         PlayerPrefs.SetInt("Totalscore", tempTotalScore);
         pTotalScore = PlayerPrefs.GetInt("Totalscore");
     }
+
+    public void UpdateSoundState(int type, int value)
+    {
+        switch (type)
+        {
+            case 0:
+                //Theme
+                PlayerPrefs.SetInt("soundState", value);
+                pTheme = PlayerPrefs.GetInt("soundState");
+                break;
+                case 1:
+                //SFX
+                PlayerPrefs.SetInt("sfxState", value);
+                pSFX = PlayerPrefs.GetInt("sfxState");
+                break;
+        }
+    }
     public void UpdateTotalGem(int gems)
     {
         PlayerPrefs.SetInt("TotalGems", gems);
         pGems = PlayerPrefs.GetInt("TotalGems");
-    }
-    public void UpdateSFXState(int sfxState)
-    {
-        PlayerPrefs.SetInt("sfxState", sfxState);
-        pSFX = PlayerPrefs.GetInt("sfxState");
-    }
-    public void UpdateThemeState(int thameState)
-    {
-        PlayerPrefs.SetInt("soundState", thameState);
-        pTheme = PlayerPrefs.GetInt("soundState");
     }
     public void UpdatePatrolDailyReward(string lastPatrolDaily)
     {

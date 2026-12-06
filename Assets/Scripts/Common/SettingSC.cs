@@ -5,43 +5,95 @@ using UnityEngine.UI;
 
 public class SettingSC : MonoBehaviour
 {
-    [SerializeField] SoundSC soundMN;
-
-    [SerializeField] Button soundTG, sfxToggle;
+    int themeAllow, sfxAllow;
+    private SoundSC soundSFX;
+    private MainThemeSC soundMusic;
+    [HideInInspector] GeneralControlSC genCtrl;
+    [HideInInspector] DataSC data;
+    [SerializeField] Image themeLoud, themeMute, sfxLoud, sfxMute;
     void Start()
     {
-        soundMN = GameObject.Find("GeneralControlMN").GetComponent<SoundSC>();   
-    }
+        data = GameObject.Find("OBJ_Data").GetComponent<DataSC>();
+        soundSFX = GameObject.Find("OBJ_SoundSFX").GetComponent<SoundSC>();
+        soundMusic = GameObject.Find("OBJ_SoundMusic").GetComponent<MainThemeSC>();
+        themeAllow = PlayerPrefs.GetInt("soundState");
+        sfxAllow = PlayerPrefs.GetInt("sfxState");
+        genCtrl = GameObject.Find("GenGameControlMN").GetComponent<GeneralControlSC>();
 
-    public void OnToggleSound()
-    {
-        if (soundMN.isAllowTheme == true)
-        {
-            soundMN.MuteTheme();
-        }
-        else if(soundMN.isAllowTheme == false)
-        {
-            soundMN.PlayTheme();
-        } 
+        CheckSoundIcon();
     }
-    public void OnToggleSFX()
+    public void CheckSoundIcon()
     {
-        if (soundMN.isAllowSFX == true)
+        themeAllow = data.pTheme;
+        sfxAllow = data.pSFX;
+        switch (themeAllow)
         {
-            soundMN.MuteSFX();
+            case 0:
+                themeMute.gameObject.SetActive(true);
+                themeLoud.gameObject.SetActive(false);
+                //soundMusic.MuteTheme();
+                break;
+            case 1:
+                themeMute.gameObject.SetActive(false);
+                themeLoud.gameObject.SetActive(true);
+                //soundMusic.PlayTheme();
+                break;
         }
-        else if(soundMN.isAllowSFX == false)
+
+        switch (sfxAllow)
         {
-            soundMN.PlaySFX();
+            case 0:
+                sfxMute.gameObject.SetActive(true);
+                sfxLoud.gameObject.SetActive(false);
+                //soundSFX.MuteSFX();
+                break;
+            case 1:
+                sfxMute.gameObject.SetActive(false);
+                sfxLoud.gameObject.SetActive(true);
+                //soundSFX.PlaySFX();
+                break;
         }
+    }
+    public void OnChangeThemState()
+    {
+        if (themeAllow == 1)
+        {
+            themeAllow = 0;
+            themeMute.gameObject.SetActive(true);
+            themeLoud.gameObject.SetActive(false);
+            soundMusic.MuteTheme();
+            data.UpdateSoundState(0, 0);
+
+        }
+        else if (themeAllow == 0)
+        {
+            themeAllow = 1;
+            themeMute.gameObject.SetActive(false);
+            themeLoud.gameObject.SetActive(true);
+            soundMusic.PlayTheme();
+            data.UpdateSoundState(0, 1);
+        }
+        CheckSoundIcon();
+    }
+    public void OnChangeSFXState()
+    {
+        if (sfxAllow == 1)
+        {
+            sfxAllow = 0;
+            soundSFX.MuteSFX();
+            sfxMute.gameObject.SetActive(true);
+            sfxLoud.gameObject.SetActive(false);
+            data.UpdateSoundState(1, 0);
+        }
+        else if (sfxAllow == 0)
+        {
+            sfxAllow = 1;
+            soundSFX.PlaySFX();
+            sfxMute.gameObject.SetActive(false);
+            sfxLoud.gameObject.SetActive(true);
+            data.UpdateSoundState(1, 1);
+        }
+        CheckSoundIcon();
     }
     public void ExitGame() => Application.Quit();
-    public void ToPrivaciPolicy() { Application.OpenURL("https://sadekgame.wordpress.com/2026/03/18/privacy-policy-existium-age-of-ckauz/"); }
-    public void ToTermUse() { Application.OpenURL("https://sadekgame.wordpress.com/2026/03/19/temr-use-existium-age-of-ckauz/"); }
-    public void ToFB() { Application.OpenURL("https://www.facebook.com/sadeksoftVn"); }
-    public void ToIG() { Application.OpenURL("https://www.instagram.com/sdsoftvn/"); }
-    public void ToX() { Application.OpenURL("https://x.com/SadekGame15769"); }
-    public void ToWebsite() { Application.OpenURL("https://play.google.com/store/apps/developer?id=Sadek+Games+Studio"); }
-    public void ToYTB() { Application.OpenURL("https://www.youtube.com/@SadekGamesStudio"); }
-    public void ToTikTok() { Application.OpenURL("https://www.tiktok.com/@sdsoft"); }
 }

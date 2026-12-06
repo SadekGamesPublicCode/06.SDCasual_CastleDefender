@@ -49,7 +49,7 @@ public class SoundSC : Singleton<SoundSC>
         theme.volume = 1;
         isAllowTheme = true;
         themeMode = 1;
-        data.UpdateThemeState(themeMode);
+        data.UpdateSoundState(0,themeMode);
 
 
     }
@@ -59,19 +59,19 @@ public class SoundSC : Singleton<SoundSC>
         theme.volume = 0;
         isAllowTheme = false;
         themeMode = 0;
-        data.UpdateThemeState(themeMode);
+        data.UpdateSoundState(0, themeMode);
     }
     public void PlaySFX()
     {
         isAllowSFX = true;
         sfxMode = 1;
-        data.UpdateSFXState(sfxMode);
+        data.UpdateSoundState(1, sfxMode);
     }
     public void MuteSFX()
     {
         isAllowSFX = false;
         sfxMode = 0;
-        data.UpdateSFXState(sfxMode);
+        data.UpdateSoundState(1, sfxMode);
     }
     public void OnAjustTheme() => theme.volume = 0.25f;
 }
