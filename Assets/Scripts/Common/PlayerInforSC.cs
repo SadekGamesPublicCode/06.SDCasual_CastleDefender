@@ -23,4 +23,17 @@ public class PlayerInforSC : MonoBehaviour
         }
         else pClanName.text = data.pClanName;
     }
+    public void OnEditPlayerName()
+    {
+
+    }
+    public void ClearPlayerPrefs() => data.DataDelete();
+    public void OnToAccountManager()
+    {
+
+    }
+    public void OnUploadPlayerInfor()
+    {
+
+    }
 }
